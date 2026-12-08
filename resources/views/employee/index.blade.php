@@ -28,6 +28,12 @@
             </div>
         </div>
         <hr>
+        <div class="container mb-4">
+            <div class="border rounded-3 p-3 bg-white">
+                <h5>Jumlah Karyawan per Posisi</h5>
+                <canvas id="employeeChart"></canvas>
+            </div>
+        </div>
         <div class="table-responsive border p-3 rounded-3">
             <table class="table table-bordered table-hover table-striped mb-0 bg-white" id="employeeTable">
                 <thead>
