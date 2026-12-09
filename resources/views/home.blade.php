@@ -20,7 +20,7 @@
 @push('scripts')
     <script type="module">
         new Chart(document.getElementById('employeeChart'), {
-            type: 'pie',
+            type: 'bar',
             data: {
                 labels: @json($labels),
                 datasets: [{
