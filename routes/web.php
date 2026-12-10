@@ -34,6 +34,9 @@ Route::middleware('auth')->group(function () {
     Route::get('download-file/{employeeId}', [EmployeeController::class, 'downloadFile'])->name('employees.downloadFile');
 
     Route::post('logout', [LoginController::class, 'logout'])->name('logout');
+
+    Route::get('/chart-data', [HomeController::class, 'chartData'])
+    ->name('chart.data');
 });
 
 Route::get('/local-disk', function() {
@@ -105,6 +108,7 @@ Route::get('/delete-public-file', function() {
     Storage::disk('public')->delete('public-example.txt');
     return 'Deleted';
 });
+
 
 
 

@@ -1,4 +1,5 @@
 import DataTable from 'datatables.net-bs5';
+import Chart from 'chart.js/auto';
 
 const employeeTable = document.getElementById('employeeTable');
 
@@ -20,4 +21,23 @@ if (employeeTable) {
         order: [[0, 'desc']],
         lengthMenu: [10, 25, 50, 100, { label: 'All', value: -1 }],
     });
+}
+
+const chartElement = document.getElementById('employeeChart');
+
+if (chartElement) {
+    fetch('/chart-data')
+        .then(response => response.json())
+        .then(result => {
+            new Chart(chartElement, {
+                type: 'bar',
+                data: {
+                    labels: result.labels,
+                    datasets: [{
+                        label: 'Jumlah Karyawan',
+                        data: result.data
+                    }]
+                }
+            });
+        });
 }

@@ -31,4 +31,14 @@ class HomeController extends Controller
             'ageCounts' => $ageCounts,
         ]);
     }
+
+    public function chartData()
+    {
+        $positions = Position::withCount('employees')->get();
+
+        return response()->json([
+            'labels' => $positions->pluck('name'),
+            'data' => $positions->pluck('employees_count'),
+        ]);
+    }
 }
